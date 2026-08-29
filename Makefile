@@ -1,5 +1,5 @@
 apply:
-	bin/blarg targets/main.bash
+	./bin/blarg --verbose targets/main.bash
 .PHONY: apply
 
 lint:
