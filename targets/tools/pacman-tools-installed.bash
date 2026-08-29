@@ -7,7 +7,7 @@ PACKAGES=(
   fzf go gzip github-cli helix jq just kitty-terminfo
   less net-tools nodejs npm nushell openssh
   opencode pnpm poetry pre-commit python python-pip
-  ripgrep rust shfmt starship tar task terraform
+  ripgrep repgrep rust shfmt starship tar task terraform
   tree unzip uv wget which yamlfmt yamllint yazi
 )
 
