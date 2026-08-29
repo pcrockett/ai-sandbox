@@ -8,7 +8,7 @@ PACKAGES=(
   less net-tools nodejs npm nushell openssh
   opencode pnpm poetry pre-commit python python-pip
   ripgrep rust shfmt starship tar task terraform
-  tree unzip uv wget which yamlfmt yamllint
+  tree unzip uv wget which yamlfmt yamllint yazi
 )
 
 snippet "packages-installed"
