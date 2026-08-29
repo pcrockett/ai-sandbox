@@ -1,5 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "mistral-medium-2604",
+  "model": "mistral/mistral-medium-2604",
   "permission": "allow"
 }

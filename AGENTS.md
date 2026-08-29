@@ -1,5 +1,10 @@
 # Agent Policies
 
+## Repository Purpose
+- This repository is for managing configuration files
+- All configuration is stored in this repository
+- You have free reign to modify any configuration files in this repository
+
 ## Tool Installation
 - **Prefer pacman**: Always install packages from Arch official repositories first.
 - **Mise fallback**: Use mise only for tools not available in pacman (e.g., `herdr`).
