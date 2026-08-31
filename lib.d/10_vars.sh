@@ -9,3 +9,6 @@ if [ "${PUBLIC_NAME:-}" == "" ]; then
 fi
 
 export STATE_DIR="${HOME}/.local/state/sandbox"
+
+export RUSH_ROOT="${RUSH_ROOT:-${HOME}/.local/share/rush}"
+export RUSH_CONFIG="${RUSH_CONFIG:-${HOME}/.config/rush/config}"

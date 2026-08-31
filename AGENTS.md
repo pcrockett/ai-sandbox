@@ -28,6 +28,12 @@
   Ensure `~/.local/bin` exists and is in PATH before such targets run.
 - Dependency order matters: `local-bin-dir-created` → `fish-configured` → `helix/main`
 
+## Dependency Tree
+- Let the dependency tree figure itself out. Only specify direct dependencies in main.bash.
+
+## Configuration Management
+- All configuration should be tracked in this repo, not done manually. This includes shell environment variables, tool configurations, etc.
+
 ## Repository Structure
 - Targets are organized under `targets/` and use [blarg](https://github.com/pcrockett/blarg).
 - External targets (e.g., `@pcrockett:helix/main`) are sourced from [blarg-targets](https://github.com/pcrockett/blarg-targets).

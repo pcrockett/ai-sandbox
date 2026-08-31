@@ -1,0 +1,11 @@
+#!/usr/bin/env blarg
+
+depends_on @pcrockett:core/local-bin-dir-created
+
+satisfied_if() {
+  gh auth status >/dev/null 2>&1
+}
+
+apply() {
+  gh auth login --git-protocol https
+}
