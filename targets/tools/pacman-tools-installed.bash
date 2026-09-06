@@ -3,12 +3,43 @@ depends_on core/base-deps-installed
 
 # shellcheck disable=SC2034
 PACKAGES=(
-  bat bats ca-certificates curl docker fd
-  fzf go gzip github-cli helix jq just kitty-terminfo
-  less net-tools nodejs npm nushell openssh
-  opencode pnpm poetry pre-commit python python-pip
-  ripgrep repgrep rust shfmt starship tar task terraform
-  tree unzip uv wget which yamlfmt yamllint yazi
+  bat
+  bats
+  docker
+  fd
+  fzf
+  git-delta
+  github-cli
+  go
+  gzip
+  helix
+  jq
+  just
+  kitty-terminfo
+  net-tools
+  nodejs
+  npm
+  nushell
+  opencode
+  openssh
+  pnpm
+  poetry
+  pre-commit
+  python
+  python-pip
+  repgrep
+  ripgrep
+  rust
+  shfmt
+  starship
+  task
+  terraform
+  tree
+  unzip
+  uv
+  yamlfmt
+  yamllint
+  yazi
 )
 
 snippet "packages-installed"

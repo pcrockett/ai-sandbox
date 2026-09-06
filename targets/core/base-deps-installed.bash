@@ -3,19 +3,21 @@
 # shellcheck disable=SC2034
 PACKAGES=(
   base-devel
-  git
-  git-delta
-  gettext
-  make
-  curl
   ca-certificates
+  curl
+  direnv
+  fish
   gcc
-  procps-ng
-  tar
+  gettext
+  git
   gzip
   less
-  which
+  make
+  mise
+  procps-ng
+  tar
   wget
+  which
 )
 
 snippet "packages-installed"

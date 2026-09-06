@@ -1,5 +1,5 @@
 #!/usr/bin/env blarg
-depends_on mise-installed
+depends_on base-deps-installed
 
 satisfied_if() {
   test -f ~/.config/mise/config.toml \

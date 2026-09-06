@@ -1,5 +1,5 @@
 #!/usr/bin/env blarg
-depends_on direnv-installed
+depends_on base-deps-installed
 
 REPO_PATH="${BLARG_MODULE_DIR}/config/direnv"
 SYSTEM_PATH=~/.config/direnv

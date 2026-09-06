@@ -1,5 +1,5 @@
 #!/usr/bin/env blarg
-depends_on fish-installed @pcrockett:core/local-bin-dir-created
+depends_on base-deps-installed @pcrockett:core/local-bin-dir-created
 
 REPO_PATH="${BLARG_MODULE_DIR}/config/fish"
 SYSTEM_PATH=~/.config/fish
