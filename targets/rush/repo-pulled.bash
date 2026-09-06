@@ -1,6 +1,6 @@
 #!/usr/bin/env blarg
 
-depends_on rush-repo-cloned
+depends_on repo-cloned
 
 apply() {
   rush pull

@@ -1,6 +1,6 @@
 #!/usr/bin/env blarg
 
-depends_on rush-installed gh/main core/fish-configured
+depends_on installed gh/main core/fish-configured
 
 satisfied_if() {
   rush config | grep -q "pcrockett/rush-repo"
