@@ -8,6 +8,7 @@ targets=(
   shell/main
   editors/main
   gh/main
+  docker/main
 )
 
 depends_on "${targets[@]}"
