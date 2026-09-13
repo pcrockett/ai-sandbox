@@ -25,6 +25,7 @@ PACKAGES=(
   pnpm
   poetry
   pre-commit
+  pyright
   python
   python-pip
   repgrep
