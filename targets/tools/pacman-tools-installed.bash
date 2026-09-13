@@ -41,6 +41,7 @@ PACKAGES=(
   yamlfmt
   yamllint
   yazi
+  zoxide
 )
 
 snippet "packages-installed"
