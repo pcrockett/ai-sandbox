@@ -9,6 +9,7 @@ targets=(
   editors/main
   gh/main
   docker/main
+  opencode/main
 )
 
 depends_on "${targets[@]}"

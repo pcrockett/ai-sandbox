@@ -7,8 +7,7 @@ LOCAL_CONFIG="${BLARG_MODULE_DIR}/config/git"
 satisfied_if() {
   test -f "${LOCAL_CONFIG}/.gitconfig" \
     && template_was_rendered "${LOCAL_CONFIG}/.gitconfig.template" \
-    && files_are_same "${LOCAL_CONFIG}/.gitconfig" "${HOME}/.gitconfig" \
-    && test_symlink "${LOCAL_CONFIG}/gitignore_global" "${HOME}/.gitignore"
+    && files_are_same "${LOCAL_CONFIG}/.gitconfig" "${HOME}/.gitconfig"
 }
 
 apply() {
@@ -21,7 +20,7 @@ apply() {
   fi
 
   rm -f "${HOME}/.gitignore"
-  ln --symbolic "${LOCAL_CONFIG}/gitignore_global" "${HOME}/.gitignore"
+  install --mode u=rw,g=r,o=r "${LOCAL_CONFIG}/gitignore_global" "${HOME}/.gitignore"
 }
 
 render_gitconfig() {
