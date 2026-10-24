@@ -2,6 +2,7 @@
 
 targets=(
   opencode-configured
+  mistral-authenticated
 )
 
 depends_on "${targets[@]}"
