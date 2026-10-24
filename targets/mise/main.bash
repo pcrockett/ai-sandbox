@@ -1,4 +1,4 @@
 #!/usr/bin/env blarg
 
-targets=(herdr-installed)
+targets=(bitwarden-installed herdr-installed)
 depends_on "${targets[@]}"
