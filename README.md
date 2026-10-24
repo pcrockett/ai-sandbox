@@ -40,4 +40,3 @@ A reproducible dev environment for ephemeral Incus VMs, configured using
   - give the account passwordless sudo (`alice ALL=(ALL:ALL) NOPASSWD: ALL`)
   - install basic deps (above)
   - switch to the account and clone the repo, run `make`
-- [ ] run chsh to change default shell to fish

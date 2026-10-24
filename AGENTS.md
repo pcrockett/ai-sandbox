@@ -6,9 +6,19 @@
 - All configuration is stored in this repository
 - You have free reign to modify any configuration files in this repository
 
-## Tool Installation
-- **Prefer pacman**: Always install packages from Arch official repositories first.
-- **Mise fallback**: Use mise only for tools not available in pacman (e.g., `herdr`).
+## Dev Tools
+- Dev tools (e.g. linters for `make lint`) are declared in `mise.toml` and installed
+  user-locally via mise, not system-wide.
+- **Missing tool?** Run `mise install` in the repo. If it is still missing, add it to
+  `mise.toml` and run `mise install` again.
+
+## Global Tools
+- **No global installs at dev time**: Global dependencies are only ever installed via
+  targets, never manually (e.g. `sudo pacman -S`).
+- **Prefer pacman**: Targets should always install packages from Arch official
+  repositories first.
+- **Mise fallback**: Targets should use mise only for tools not available in pacman
+  (e.g., `herdr`, installed globally via `mise use -g`).
 
 ## Development
 - **Lint command**: `make lint`
