@@ -1,5 +1,5 @@
 apply:
-	./bin/blarg --verbose targets/main.bash
+	@PATH="./bin:$(PATH)" blarg --verbose targets/main.bash
 .PHONY: apply
 
 lint:
@@ -7,7 +7,7 @@ lint:
 .PHONY: lint
 
 run-target:
-	@./bin/blarg --verbose "targets/$(shell cd targets && fzf)"
+	@PATH="./bin:$(PATH)" blarg --verbose "targets/$(shell cd targets && fzf)"
 .PHONY: run-target
 
 update-blarg:
