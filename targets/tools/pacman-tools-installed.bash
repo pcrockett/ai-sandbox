@@ -5,6 +5,7 @@ depends_on core/base-deps-installed
 PACKAGES=(
   bat
   bats
+  btop
   docker
   fd
   fzf
