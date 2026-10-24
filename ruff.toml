@@ -1,0 +1,6 @@
+target-version = "py37"  # oldest python blarg supports
+
+[lint]
+ignore = [
+    "PLW1510"  # we use subprocess.run without check=True because blarg handles the exit code explicitly
+]
