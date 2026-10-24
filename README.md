@@ -31,3 +31,13 @@ A reproducible dev environment for ephemeral Incus VMs, configured using
    ```bash
    make
    ```
+
+## TODO
+
+- [ ] create provisioning script when all you have is a fresh Archlinux box with a root
+  user. it should at least:
+  - create the user account + home directory
+  - give the account passwordless sudo (`alice ALL=(ALL:ALL) NOPASSWD: ALL`)
+  - install basic deps (above)
+  - switch to the account and clone the repo, run `make`
+- [ ] run chsh to change default shell to fish
