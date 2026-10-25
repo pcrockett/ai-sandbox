@@ -27,8 +27,12 @@ template_was_rendered() {
 }
 
 template_render() {
+  # renders a template with envsubst, in-place by default (i.e. to the same
+  # directory as the template, minus the .template extension). pass a second
+  # argument to render somewhere else instead (e.g. into BLARG_RUN_DIR, for
+  # machines where the repo may live in a temp dir).
   local template="${1}" output
   __validate_template_file_name "${template}"
-  output="$(__get_template_output_file "${template}")"
+  output="${2:-$(__get_template_output_file "${template}")}"
   envsubst <"${template}" >"${output}"
 }
