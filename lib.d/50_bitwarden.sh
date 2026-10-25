@@ -14,6 +14,11 @@ bw_unlock() {
 }
 
 bw_session() {
+  if [ "${BW_SESSION:-}" != "" ]; then
+    export BW_SESSION
+    return 0
+  fi
+
   if [ ! -f "${BW_SESSION_FILE}" ]; then
     panic "Call \`bw_unlock\` first."
   fi
