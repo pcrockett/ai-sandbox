@@ -2,11 +2,16 @@
 
 depends_on tools/pacman-tools-installed
 
+mistral_credential_is_active() {
+  # output is silenced: the credential list contains the plaintext API key
+  opencode api get /api/credential \
+    | jq --exit-status '.data | any(.integrationID == "mistral" and .active)' >/dev/null
+}
+
 satisfied_if() {
   checkpoint_is_current
   # the credential may have been deleted manually; re-apply if so
-  opencode api get /api/credential 2>/dev/null \
-    | jq --exit-status '.data | any(.integrationID == "mistral" and .active)' >/dev/null
+  mistral_credential_is_active
 }
 
 apply() {
@@ -24,18 +29,26 @@ apply() {
   # for this call to keep the API key out of the log file.
   local payload
   payload="$(jq --null-input --arg key "${api_key}" '{key: $key, label: "bitwarden"}')"
+
+  # the opencode service may be transiently unable to resolve the integration
+  # (e.g. while cold-starting), so retry. per-attempt output is captured rather
+  # than printed, so a transient failure doesn't look alarming when the apply
+  # succeeds overall. the credential list is the source of truth for whether
+  # the connect worked, not the CLI's exit code.
   local connected=false
+  local last_response=""
   for _ in 1 2 3 4 5; do
-    if OPENCODE_LOG_LEVEL=error opencode api post /api/integration/mistral/connect/key --data "${payload}"; then
+    last_response="$(
+      OPENCODE_LOG_LEVEL=error opencode api post /api/integration/mistral/connect/key --data "${payload}" 2>&1
+    )" || true
+    if mistral_credential_is_active; then
       connected=true
       break
     fi
-    # the opencode service may be transiently unable to resolve the
-    # integration (e.g. while reloading its config); give it a moment
     sleep 1
   done
   if [ "${connected}" != "true" ]; then
-    panic "Failed to connect the mistral API key to opencode."
+    panic "Failed to connect the mistral API key to opencode. Last response: ${last_response}"
   fi
 
   # remove any other mistral credentials (e.g. ones created before this
