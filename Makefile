@@ -2,6 +2,11 @@ apply:
 	@PATH="./bin:$(PATH)" blarg --verbose targets/main.bash
 .PHONY: apply
 
+apply-ssh:
+	@test -n "$(SSH_TARGET)" || { echo "Set SSH_TARGET, e.g. make apply-ssh SSH_TARGET=user@box" >&2; exit 2; }
+	@PATH="./bin:$(PATH)" blarg --verbose --ssh "$(SSH_TARGET)" targets/main.bash
+.PHONY: apply-ssh
+
 lint:
 	pre-commit run --all --show-diff-on-failure --color=always
 .PHONY: lint

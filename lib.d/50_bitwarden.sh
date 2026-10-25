@@ -1,5 +1,14 @@
 # shellcheck shell=bash
 
+bw() {
+  # Run the bitwarden CLI through mise so it works even when mise isn't
+  # activated in the current shell (e.g. applying via `blarg --ssh`).
+  #
+  # Naming the tool keeps mise from also trying to install unrelated tools
+  # that happen to be declared in a local mise.toml.
+  mise exec bitwarden -- bw "$@"
+}
+
 BW_SESSION_FILE="${BLARG_RUN_DIR}/.bw-session"
 
 bw_unlock() {

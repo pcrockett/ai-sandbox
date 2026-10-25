@@ -1,19 +1,14 @@
 #!/usr/bin/env blarg
 depends_on base-deps-installed
 
+REPO_PATH="${BLARG_MODULE_DIR}/config/mise/config.toml"
+SYSTEM_PATH=~/.config/mise/config.toml
+
 satisfied_if() {
-  test -f ~/.config/mise/config.toml \
-    && grep -q "lockfile = true" ~/.config/mise/config.toml
+  files_are_same "${REPO_PATH}" "${SYSTEM_PATH}"
 }
 
 apply() {
-  mkdir -p ~/.config/mise
-  cat >~/.config/mise/config.toml <<'EOF'
-[settings]
-lockfile = true
-minimum_release_age = "1wk"
-
-[settings.oci]
-default_from = "debian:trixie-slim"
-EOF
+  mkdir --parent "$(dirname "${SYSTEM_PATH}")"
+  install --mode u=rw,g=r,o=r "${REPO_PATH}" "${SYSTEM_PATH}"
 }

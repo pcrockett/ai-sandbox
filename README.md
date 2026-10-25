@@ -32,6 +32,20 @@ A reproducible dev environment for ephemeral Incus VMs, configured using
    make
    ```
 
-## TODO
+## Applying over SSH
 
-- [ ] migrate this repo to use the new `blarg --ssh` functionality
+The same setup can be applied to a remote machine without cloning the repo
+there. The remote box should be reachable via
+[Tailscale SSH](https://tailscale.com/kb/1193/tailscale-ssh) — no sshd
+required — with a non-root sudo user.
+
+From a local checkout:
+
+```bash
+make apply-ssh SSH_TARGET=user@box
+```
+
+blarg bundles the repo (including `.envrc` and the cached external modules)
+to a temp dir on the remote, runs the targets there, then deletes the temp
+dir. Interactive prompts (sudo password, bitwarden master password, gh auth)
+run over the SSH pty as usual.

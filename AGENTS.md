@@ -17,8 +17,11 @@
   targets, never manually (e.g. `sudo pacman -S`).
 - **Prefer pacman**: Targets should always install packages from Arch official
   repositories first.
-- **Mise fallback**: Targets should use mise only for tools not available in pacman
-  (e.g., `herdr`, installed globally via `mise use -g`).
+- **Mise fallback**: Targets should use mise only for tools not available in pacman.
+  Global tools (e.g. `bitwarden`, `herdr`) are declared in `config/mise/config.toml`
+  and installed by the `mise/mise-tools-installed` target. Invoke them via
+  `mise exec <tool> --` (see the `bw` wrapper in `lib.d/50_bitwarden.sh`); use
+  `mise_global` for other mise commands scoped to the global config.
 
 ## Development
 - **Lint command**: `make lint`
@@ -43,7 +46,8 @@
 
 ## External Modules
 - Some targets assume PATH includes `~/.local/bin` (e.g., helix's `command -v hx`).
-  Ensure `~/.local/bin` exists and is in PATH before such targets run.
+  `lib.d/10_vars.sh` exports it into PATH for the whole target tree; ensure the
+  directory exists before such targets run (`@pcrockett:core/local-bin-dir-created`).
 - Dependency order matters: `local-bin-dir-created` → `fish-configured` → `helix/main`
 
 ## Dependency Tree
@@ -53,6 +57,17 @@
 ## Configuration Management
 - All configuration should be tracked in this repo, not done manually. This includes
   shell environment variables, tool configurations, etc.
+
+## SSH Compatibility
+This repo can be applied remotely via `blarg --ssh` (`make apply-ssh`). blarg bundles
+the repo to a temp dir on the remote machine and deletes it afterwards, so:
+- **Copy configs out of the repo; never symlink** from the repo to system paths —
+  the repo may live in a temp dir.
+- **Don't assume an interactive shell.** `lib.d/10_vars.sh` sources `.envrc` and
+  puts the repo's `bin/` and `~/.local/bin` on PATH for the whole target tree.
+- **Invoke mise-managed tools through `mise exec <tool> --`** (or the `bw` wrapper /
+  `mise_global` helper in `lib.d/`) — `mise activate` won't have run.
+- **Remote access is via Tailscale SSH** — no full sshd needed on the target.
 
 ## Repository Structure
 - Targets are organized under `targets/` and use [blarg](https://github.com/pcrockett/blarg).

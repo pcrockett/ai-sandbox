@@ -20,6 +20,8 @@ apply() {
   )"
 
   ssh_dir="$(dirname "${PRIVATE_KEY_FILE}")"
+  # --parents is used for safety, but only ~/.ssh itself is ever created here
+  # shellcheck disable=SC2174
   mkdir --parents --mode u=rwx,g=,o= "${ssh_dir}"
   printf '%s\n' "${private_key_contents}" \
     | with-umask u=rw,g=,o= dd of="${PRIVATE_KEY_FILE}" status=none

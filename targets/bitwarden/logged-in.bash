@@ -1,6 +1,6 @@
 #!/usr/bin/env blarg
 
-depends_on mise/bitwarden-installed
+depends_on mise/mise-tools-installed
 
 satisfied_if() {
   bw login --check
