@@ -8,3 +8,4 @@ default_from = "debian:trixie-slim"
 [tools]
 bitwarden = "latest"
 herdr = "latest"
+pinact = "latest"
