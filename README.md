@@ -1,51 +1,57 @@
 # Ephemeral Coding Agent Sandbox
 
-A reproducible dev environment for ephemeral Incus VMs, configured using
-[blarg](https://github.com/pcrockett/blarg) and external modules from
-[blarg-targets](https://github.com/pcrockett/blarg-targets).
+Provision an existing Arch machine with everything it needs for building software
+with the help of an AI. When you get tired of the machine, you can wipe it and easily
+reprovision everything in just a few minutes.
 
-## Getting Started
-1. Create an Arch Linux VM with Incus:
-   ```bash
-   incus launch images:archlinux sandbox
-   ```
-2. Enter the VM:
-   ```bash
-   incus exec sandbox -- bash
-   ```
-3. Install prerequisites:
-   ```bash
-   pacman -S --noconfirm git make
-   ```
-4. Clone this repo and run `make`:
-   ```bash
-   git clone <your-repo-url> ~/sandbox
-   cd ~/sandbox
-   ```
-5. Configure environment variables:
-   ```bash
-   cp .envrc.template .envrc
-   # Edit .envrc to set PUBLIC_EMAIL and PUBLIC_NAME
-   ```
-6. Run the setup:
-   ```bash
-   make
-   ```
+All code is idempotent, so you can make minor tweaks and reconfigure without worrying
+about duplicating things.
 
-## Applying over SSH
+Requirements:
 
-The same setup can be applied to a remote machine without cloning the repo
-there. The remote box should be reachable via
-[Tailscale SSH](https://tailscale.com/kb/1193/tailscale-ssh) — no sshd
-required — with a non-root sudo user.
+- You have an account on an Archlinux machine
+- That account is a non-root account with `sudo` access
 
-From a local checkout:
+## Technology choices
+
+- [OpenCode](https://opencode.ai/) with the [Mistral](https://mistral.ai/) API
+- [Bitwarden](https://bitwarden.com/help/cli/) for secrets
+- [Fish shell](https://fishshell.com/)
+- An assortment of [Arch packages](./targets/tools/pacman-tools-installed.bash)
+- An assortment of [tools installed via Mise](./config/mise/config.toml)
+
+## Getting started
+
+### Choose one: SSH or local
+
+If you have a terminal open on the machine already, you can clone this repository, fill
+out your settings (see below), and run `make apply`.
+
+If you have SSH access, then you also have the option to clone this repository to your
+**local** machine and apply the configuration remotely via
+`make apply-ssh SSH_TARGET=user@box`.
+
+### Configuration
 
 ```bash
-make apply-ssh SSH_TARGET=user@box
+cp .envrc.template .envrc
 ```
 
-blarg bundles the repo (including `.envrc` and the cached external modules)
-to a temp dir on the remote, runs the targets there, then deletes the temp
-dir. Interactive prompts (sudo password, bitwarden master password, gh auth)
-run over the SSH pty as usual.
+Then edit `.envrc` with your information.
+
+**Secrets:**
+
+See [SECRETS](./SECRETS.md) for details on required secrets and how to configure them.
+
+## Developing
+
+The repository is built around [blarg](https://github.com/pcrockett/blarg), a simple
+configuration management tool that makes it easy to write idempotent "targets" using
+Bash.
+
+If you have [Mise](https://mise.jdx.dev/), run `mise trust && mise install` and you'll
+have everything you need in your local environment to run all the quality checks:
+
+```bash
+make lint
+```
