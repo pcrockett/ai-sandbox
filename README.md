@@ -15,6 +15,7 @@ Requirements:
 ## Technology choices
 
 - [OpenCode](https://opencode.ai/) with the [Mistral](https://mistral.ai/) API
+- [Helix editor](https://helix-editor.com/)
 - [Bitwarden](https://bitwarden.com/help/cli/) for secrets
 - [Fish shell](https://fishshell.com/)
 - An assortment of [Arch packages](./targets/tools/pacman-tools-installed.bash)
