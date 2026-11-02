@@ -42,6 +42,7 @@ PACKAGES=(
   yamlfmt
   yamllint
   yazi
+  zizmor
   zoxide
 )
 
