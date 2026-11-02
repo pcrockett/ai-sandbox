@@ -6,6 +6,11 @@
 - All configuration is stored in this repository
 - You have free reign to modify any configuration files in this repository
 
+## Agent Workflow
+- Always assume changes are made in this repo — never edit deployed files (e.g.
+  under `~/.config/`) directly.
+- Changes are only applied to the current sandbox via `make`.
+
 ## Dev Tools
 - Dev tools (e.g. linters for `make lint`) are declared in `mise.toml` and installed
   user-locally via mise, not system-wide.

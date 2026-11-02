@@ -5,9 +5,8 @@
     { "action": "*", "resource": "*", "effect": "allow" }
   ],
   "agents": {
-    "plan": { "model": "mistral/mistral-large-4" },
-    "build": { "model": "mistral/zai-glm-5-3" },
-    "general": { "model": "mistral/mistral-large-4" },
+    "build": { "model": "mistral/mistral-large-4" },
+    "general": { "model": "mistral/zai-glm-5-3-flash" },
     "explore": { "model": "mistral/zai-glm-5-3-flash" }
   }
 }

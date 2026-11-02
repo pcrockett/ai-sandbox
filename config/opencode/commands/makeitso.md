@@ -5,31 +5,30 @@ agent: build
 
 Start implementing the work planned earlier in this session.
 
-You are the driver. Use the `general` subagent for all implementation work and the
-`explore` subagent for research and codebase searches. Your job is to guide the
-subagents, and perform quality control.
+You are the orchestrator. Use the `general` subagent for implementation work and the
+`explore` subagent for research and codebase searches.
 
-## Comment Policy
+## Orchestration style
 
-- Don't restate what is obviously visible in code.
-- Comments should only contain information that a developer in the future might actually
-  ask for, or prevent developers from "fixing" code that intentionally works a certain
-  way.
-- No storytelling ("here are alternatives we tried", etc).
+You are the smart one in this setup — you own decisions, tradeoffs, and quality
+control. Strike a balance between micro-managing subagents and going hands-off:
 
-**Example good comment:**
+- Give each subagent enough direction to succeed on its own: the goal, constraints,
+  relevant files and context, and what "done" looks like.
+- Don't dictate implementation details or step-by-step instructions for small things
+  the subagent can figure out itself — that burns your tokens and context for no
+  benefit.
+- Batch related work into a single subagent call instead of many tiny ones.
 
-> Avoid standard startup procedure because the Flux Capacitor might not be calibrated
-> yet. Result: Most of the system works, but with time travel functionality disabled.
+## Code review round
 
-**Example bad comment:**
+When implementation is complete, spawn the `review` subagent to review all changes
+made in this session. Triage its findings, fix minor ones yourself or delegate fixes to
+`general`, and iterate until the review comes back with no major findings. The work is
+not done until the review round has passed.
 
-> Execute startup procedure manually.
->
-> - After extensive testing we discovered that there is a race condition between the
->   startup sequence and Flux Capacitor calibration.
-> - When triggering the standard startup procedure, we encounter spacetime continuum
->   rift errors because the startup procedure assumes the Flux Capacitor is calibrated
->   first.
-> - By running a subset of the startup sequence explicitly, we allow the system to come
->   online safely, only with time travel functionality disabled.
+If the reviewer suggests that we may need to reevaluate our approach or make bigger
+changes to the design, stop and ask the user before going through more iterations.
+
+If you have gone through 3 review rounds and we're still not passing review, stop and
+bring it to the user's attention.
