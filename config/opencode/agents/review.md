@@ -1,7 +1,7 @@
 ---
 description: Reviews changes for correctness, regressions, and consistency
 mode: subagent
-model: mistral/zai-glm-5-3
+model: mistral/mistral-large-4
 permissions:
   - action: shell
     resource: "*"
