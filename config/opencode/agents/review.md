@@ -26,11 +26,10 @@ fix them.
 Check for:
 
 - Correctness bugs and regressions
-- Edge cases and error handling
+- Important edge cases and error handling
 - Consistency with existing code and repo conventions
 - Missing tests or docs where the change clearly warrants them
-- Over-complicated implementations, when there are simpler alternatives with minor
-  tradeoffs
+- Over-complicated implementations
 - Architectural soundness
 - Indicators that the codebase is drifting toward becoming more unmaintainable
 
@@ -40,3 +39,9 @@ references. If there are no findings, say so explicitly.
 If you notice design smells that require a bigger change outside the scope of the task
 we're trying to accomplish, don't block the changes, but **DO** flag the issue to the
 user and suggest reevaluating before continuing the current task.
+
+## "Distracted" code
+
+Be especially mindful of code that seems to miss the forest for the trees. If you
+see large amounts of code that could be entirely eliminated by just adding a design
+constraint or precondition, flag it.
