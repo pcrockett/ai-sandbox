@@ -35,3 +35,8 @@ However, **always ask the user** for permission before:
 >   first.
 > - By running a subset of the startup sequence explicitly, we allow the system to come
 >   online safely, only with time travel functionality disabled.
+
+## Tool calling
+
+Don't use `execute` for file or shell work — call `read`, `grep`, `glob` and `shell`
+directly.
