@@ -42,3 +42,11 @@ GitHub.
 - **Description:** Connects OpenCode to the Mistral API for access to AI models.
 
 To generate a new API key, <https://console.mistral.ai/api-keys>
+
+## OpenCode server password
+
+- **Field name:** `opencode.server-password`
+- **Description:** Password for the always-on OpenCode server, which runs as a
+  systemd user service. Provisioned to `~/.config/opencode/server.env`
+  (mode 0600) as `OPENCODE_PASSWORD`. Clients authenticate with basic auth,
+  username `opencode`.

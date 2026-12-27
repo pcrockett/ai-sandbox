@@ -1,0 +1,12 @@
+[Unit]
+Description=OpenCode server
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/opencode/server.env
+ExecStart=/usr/bin/mise exec -- opencode serve --hostname ${TAILSCALE_IP} --port 4096
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
