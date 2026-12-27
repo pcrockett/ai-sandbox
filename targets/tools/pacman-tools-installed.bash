@@ -35,6 +35,7 @@ PACKAGES=(
   shfmt
   starship
   task
+  tailscale
   terraform
   tree
   unzip

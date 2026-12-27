@@ -4,6 +4,7 @@ targets=(
   core/main
   git/main
   tools/main
+  tailscale/main
   mise/main
   shell/main
   editors/main
