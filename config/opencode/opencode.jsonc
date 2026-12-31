@@ -1,12 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "mistral/mistral-large-4",
+  "model": "mistral/mistral-5-flash",
   "permissions": [
     { "action": "*", "resource": "*", "effect": "allow" }
   ],
   "agents": {
-    "build": { "model": "mistral/mistral-large-4" },
-    "general": { "model": "mistral/zai-glm-5-3-flash" },
-    "explore": { "model": "mistral/zai-glm-5-3-flash" }
+    "build": { "model": "mistral/mistral-5-flash" },
+    "general": { "model": "mistral/mistral-5-nano" },
+    "explore": { "model": "mistral/mistral-5-nano" }
   }
 }
