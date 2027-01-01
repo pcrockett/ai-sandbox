@@ -12,5 +12,5 @@ satisfied_if() {
 apply() {
   rm -rf "${SYSTEM_PATH}"
   mkdir --parent "$(dirname "${SYSTEM_PATH}")"
-  cp -r "${REPO_PATH}" "${SYSTEM_PATH}"
+  cp -R "${REPO_PATH}" "${SYSTEM_PATH}"
 }
