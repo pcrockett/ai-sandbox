@@ -3,8 +3,9 @@ Description=OpenCode server
 
 [Service]
 Type=simple
+Environment=PATH=%h/.local/share/mise/shims:/usr/local/bin:/usr/bin
 EnvironmentFile=%h/.config/opencode/server.env
-ExecStart=/usr/bin/mise exec -- opencode serve --hostname ${TAILSCALE_IP} --port 4096
+ExecStart=/usr/bin/opencode serve --hostname ${TAILSCALE_IP} --port 4096
 Restart=always
 RestartSec=5
 
